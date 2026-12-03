@@ -1,0 +1,24 @@
+# Dipendenze e build
+node_modules
+dist
+build
+.react-router
+
+# Variabili locali: si versionano solo i modelli senza segreti
+*.local
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Log
+logs
+*.log
+npm-debug.log*
+
+# Editor e sistema
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.sw?

@@ -1,0 +1,20 @@
+/* Stile minimo e provvisorio: la grafica del portale arriverà nella fase dedicata. */
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #3d3229;
+  background: #fbf7f1;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app__header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; border-bottom: 1px solid #e8dfd3; font-weight: 600; }
+.language-switcher { display: flex; gap: 0.75rem; font-weight: 400; }
+.language-switcher [aria-current] { font-weight: 600; }
+.app__main { max-width: 48rem; margin: 2rem auto; padding: 0 1.5rem; }
+.panel { background: #fff; border: 1px solid #e8dfd3; border-radius: 12px; padding: 1.5rem; }
+.panel h1 { margin-top: 0; font-size: 1.4rem; }
+.muted { color: #7a6a5c; font-size: 0.9rem; }
+.checks dt { font-weight: 600; margin-top: 1rem; }
+.checks dd { margin: 0.25rem 0 0; }
+.checks dd[data-state='ok'] { color: #2f6b3a; }
+.checks dd[data-state='error'] { color: #a3361f; }

@@ -1,0 +1,33 @@
+# MySQL 8.4 LTS per lo SVILUPPO LOCALE (stessa versione prevista in produzione).
+# Legge utente, password e nome del database da .env.
+#   docker compose up -d      avvia
+#   docker compose down       ferma (i dati restano nel volume)
+# Il container crea solo i database vuoti: le tabelle arriveranno con le migrazioni.
+name: abbigliamento
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${DB_PORT:-3307}:3306"   # raggiungibile solo da questo computer
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Imposta DB_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${DB_DATABASE:-abbigliamento}
+      MYSQL_USER: ${DB_USERNAME:-abbigliamento}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Imposta DB_PASSWORD in .env}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+00:00
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mysql-data:

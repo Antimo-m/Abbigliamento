@@ -1,0 +1,34 @@
+# Segreti e configurazioni locali: MAI nel repository
+.env
+.env.*
+!.env.example
+!.env.production.example
+/auth.json
+/storage/*.key
+*.pem
+*.key
+
+# Dipendenze e file generati
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/pail
+/.phpunit.cache
+.phpunit.result.cache
+_ide_helper.php
+.phpactor.json
+
+# Log e file di sistema
+*.log
+.DS_Store
+Thumbs.db
+
+# Editor (le impostazioni condivise stanno nel workspace alla radice)
+/.idea
+/.vscode
+/.zed
+/.cursor/
+/.codex
+/.nova

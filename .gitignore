@@ -1,0 +1,76 @@
+# Repository unico (monorepo): backend/ e frontend/.
+# Ogni progetto ha anche il proprio .gitignore.
+
+# Materiale commerciale e di presentazione: NON fa parte del codice
+# dell'e-commerce (contiene preventivi e proposte per il cliente).
+/archivio/
+/mockup/
+/proposte/
+/proposte-definitive/
+
+# Documentazione e progettazione delle migrazioni: solo locali
+/docs/
+*.[mM][dD]
+*.[mM][aA][rR][kK][dD][oO][wW][nN]
+
+# Segreti, credenziali e configurazioni locali
+.env
+.env.*
+!.env.example
+!.env.production.example
+.envrc
+.aws/
+.ssh/
+.secrets/
+secrets/
+credentials.json
+credentials.*.json
+auth.json
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa*
+id_ed25519*
+
+# Conversazioni, sessioni e configurazioni degli assistenti: solo locali
+.agents/
+.codex/
+.claude/
+.claude.json
+.claude.json.*
+.cursor/
+.aider*
+.chatgpt/
+AGENTS.*
+CLAUDE.*
+CODEX.*
+**/[Cc]onversations*/
+**/[Cc]onversazioni*/
+**/[Tt]ranscripts*/
+**/[Cc]hat-history*/
+*.jsonl
+*.log
+
+# Dipendenze, cache, database e archivi locali
+node_modules/
+vendor/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.dump
+*.bak
+*.zip
+*.tar
+*.tar.gz
+.idea/
+.vscode/
+
+.DS_Store
+
+# Archivi generati per le revisioni
+/consegne/
